@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  --cor: #14724a;
+  --tinta: #1d2430;
+  --suave: #566070;
+  --linha: #cfd6df;
+  --fundo: #eef1f5;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.02em; }
+h2 { font-size: 1.4rem; line-height: 1.3; }
+h2:focus { outline: none; }
+h3 { font-size: 1rem; }
+header p, #resumo, details p, footer, small { color: var(--suave); }
+header { margin-bottom: 1.5rem; }
+
+form, #resultado {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-top: 6px solid var(--cor);
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+#resultado { margin-top: 1.5rem; scroll-margin-top: 1rem; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .linha label { font-weight: 600; padding: 0; margin-bottom: .4rem; display: block; }
+
+#modalidades { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+.modalidade { position: relative; cursor: pointer; }
+.modalidade input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.modalidade span {
+  display: block;
+  padding: .6rem .75rem;
+  border: 2px solid var(--cor);
+  border-radius: 6px;
+  color: var(--cor);
+  font-weight: 600;
+  text-align: center;
+}
+.modalidade input:checked + span { background: var(--cor); color: #fff; }
+.modalidade input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.linha input, .linha select {
+  width: 100%;
+  height: 2.9rem;
+  padding: 0 .75rem;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #7d8796;
+  border-radius: 6px;
+}
+small { display: block; margin-top: .3rem; font-size: .875rem; }
+button {
+  min-height: 2.9rem;
+  padding: 0 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { filter: brightness(.88); }
+:is(button, input, select, summary, a):focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+fieldset:disabled { opacity: .55; }
+fieldset:disabled * { cursor: wait; }
+#status:not(:empty) { margin-top: 1rem; }
+#status.erro { color: #a01525; font-weight: 600; }
+
+.topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+#apostas { list-style: none; counter-reset: aposta; margin: 1.25rem 0; padding: 0; border-top: 1px solid var(--linha); }
+#apostas > li {
+  counter-increment: aposta;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+#apostas > li::before { content: counter(aposta); color: var(--suave); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.numeros { display: grid; grid-template-columns: repeat(auto-fill, 2.1rem); gap: .1rem .35rem; max-width: 24.2rem; }
+.numeros span { font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cor); }
+.extra { grid-column: 2; }
+
+summary { cursor: pointer; font-weight: 600; }
+details p { margin-top: .5rem; }
+#grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+#grupos p { margin: 0; font-size: .875rem; }
+.frequencias { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: .15rem .5rem; font-variant-numeric: tabular-nums; }
+.frequencias li { display: flex; gap: .4rem; }
+.frequencias span { color: var(--suave); }
+
+footer { margin-top: 2rem; font-size: .875rem; max-width: 46rem; }
+footer p + p { margin-top: .5rem; }
+footer a { color: inherit; }
