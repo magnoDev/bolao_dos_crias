@@ -18,7 +18,9 @@ Os sorteios são aleatórios e independentes: nenhum método baseado no históri
 
 ## Publicar no GitHub Pages
 
-Com o código na branch `main`: **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**.
+Em **Settings → Pages → Build and deployment → Source**, escolha **GitHub Actions** (só na primeira vez).
+
+Depois disso, cada atualização da `main` roda os testes e publica o site (`.github/workflows/pages.yml`). Para publicar manualmente: **Actions → Publicar no GitHub Pages → Run workflow**.
 
 ## Desenvolvimento
 
