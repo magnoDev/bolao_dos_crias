@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bolão dos Crias: gerador de apostas</title>
+  <meta name="description" content="Gere apostas para as Loterias CAIXA a partir do histórico de sorteios e exporte em CSV.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2314724a'/><circle cx='16' cy='16' r='7' fill='white'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Bolão dos Crias</h1>
+    <p>Apostas montadas a partir de todos os sorteios já realizados.</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <fieldset id="campos">
+        <fieldset class="grupo">
+          <legend>Modalidade</legend>
+          <div id="modalidades"></div>
+        </fieldset>
+        <div class="linha">
+          <div>
+            <label for="quantidade">Quantidade de apostas</label>
+            <input id="quantidade" type="number" inputmode="numeric" min="1" step="1" value="10" required aria-describedby="ajuda-quantidade">
+            <small id="ajuda-quantidade"></small>
+          </div>
+          <div>
+            <label for="tamanho">Números por aposta</label>
+            <select id="tamanho" aria-describedby="ajuda-tamanho"></select>
+            <small id="ajuda-tamanho"></small>
+          </div>
+        </div>
+        <button type="submit">Gerar apostas</button>
+      </fieldset>
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="resultado" hidden>
+      <div class="topo">
+        <h2 id="titulo-resultado" tabindex="-1"></h2>
+        <button type="button" id="exportar">Exportar .csv</button>
+      </div>
+      <p id="resumo"></p>
+      <ol id="apostas"></ol>
+      <details>
+        <summary>Quantas vezes cada número saiu</summary>
+        <p>Cada aposta mistura os três grupos na mesma proporção em que eles apareceram nos sorteios.</p>
+        <div id="grupos"></div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Os sorteios são aleatórios e independentes: o histórico não prevê o próximo resultado, e toda combinação do mesmo tamanho tem a mesma chance. Jogue com responsabilidade. Para maiores de 18 anos.</p>
+    <p>Resultados: <a href="https://github.com/guto-alves/loterias-api">Loterias API</a>. Site sem vínculo com a CAIXA.</p>
+  </footer>
+</body>
+</html>
